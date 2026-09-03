@@ -16,11 +16,6 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-
-
-
-  
-  // Hi 
   it('/ (GET)', () => {
     return request(app.getHttpServer())
       .get('/')
