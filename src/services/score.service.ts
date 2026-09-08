@@ -1,21 +1,30 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateGameDataDto } from '../dto/create-game-data.dto.js';
-import { gameData } from '../database/array.database.js';
+import { PrismaService } from './prisma.service.js';
 
 @Injectable()
 export class ScoreService {
-    
+    constructor(private readonly prisma: PrismaService) {}
 
-    getLatestScore() {
-        if (gameData.length === 0) {
+
+
+    async getLatestScore() {
+        const game = await this.prisma.gameData.findFirst({
+            orderBy: {
+                id: 'desc',
+            },
+        });
+        if (!game) {
             throw new NotFoundException('No game data found');
         }
-        return gameData[gameData.length - 1];
+        return game;
     }
 
     getLeaderboard() {
-        return gameData
-            .sort((a, b) => b.score - a.score) //sort from highest to lowest
-            .slice(0, 10); //return top 10 
+        return this.prisma.gameData.findMany({
+            orderBy: {
+                score: 'desc',
+            },
+            take: 10,
+        });
     }
 }

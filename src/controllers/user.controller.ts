@@ -8,10 +8,8 @@ export class UserController {
     constructor(private readonly userService: UserService) { }
 
     @Get('username')
-    
-
-    getGamesbyUsername(@Query('username') username: string) {
-    return this.userService.getGamesbyUsername(username);
+    getHighscorebyUsername(@Query('username') username: string) {
+    return this.userService.getHighscoresbyUsername(username);
     }
 
     @Get('highscore')

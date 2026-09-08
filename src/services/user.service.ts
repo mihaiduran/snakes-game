@@ -1,28 +1,37 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { gameData } from '../database/array.database.js';
+import { PrismaService } from './prisma.service.js';
 
 @Injectable()
 export class UserService {
+    constructor(private readonly prisma: PrismaService) {}
 
-    getHighscore() {
-        if (gameData.length === 0) { //check if there is any game data
+
+    async getHighscore() {
+        const game = await this.prisma.gameData.findFirst({
+            orderBy: {
+                score: 'desc',
+            },
+        });
+        if (!game) {
             throw new NotFoundException('No game data found');
         }
-        return gameData.reduce((highest, game) => {
-            if (game.score > highest.score) { //update highestscore if needed
-                return game;
-            }
-            return highest;
-        }, gameData[0]);
+        return game;
+    }
+       
+
+    async getHighscoresbyUsername(username: string) {
+        const games = await this.prisma.gameData.findFirst({
+            where: {
+                username: username,
+            },
+            orderBy: {
+                score: 'desc',
+            },
+        });
+        if (!games) {
+            throw new NotFoundException(`No game data found for ${username}`);
+        }
+        return games;
     }
 
-    getGamesbyUsername(username: string) {
-        console.log(`Fetching games for username: ${username}`);
-
-        const results = gameData.filter(game => game.username === username);
-
-        console.log(`Found ${results.length} games for username: ${username}`);
-
-        return results;
-    }
 }
