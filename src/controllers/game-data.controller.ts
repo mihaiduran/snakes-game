@@ -12,13 +12,6 @@ export class GameDataController {
     return this.gameDataService.getGameData();
   }
 
-
-
-
-  
-
-
-
   @Post()
   createGameData(@Body() gameData: CreateGameDataDto) {
     return this.gameDataService.createGameData(gameData);
