@@ -14,7 +14,7 @@ datasource db {
 
 model GameData {
   id       Int    @id @default(autoincrement())
-  username String
+  username String @unique
   score    Int
   time     Int
 }
