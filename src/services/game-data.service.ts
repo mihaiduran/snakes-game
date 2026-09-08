@@ -32,9 +32,7 @@ export class GameDataService {
         } else if(prevGameData){
             return 'No New Highscore :(';
         } else {
-            return await this.prisma.gameData.create({
-            data: newGameData
-            });
+            return this.createGameData(newGameData);
         }
 
 
