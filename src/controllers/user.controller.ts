@@ -1,7 +1,8 @@
-import { Controller, Delete, Get, Query } from '@nestjs/common';
-import { ApiTags, ApiAcceptedResponse } from '@nestjs/swagger';
+import { Controller, Delete, Get, Query, UseGuards } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 import { UserService } from '../services/user.service.js';
 import { CreateGameDataDto } from '../dto/create-game-data.dto.js';
+import { AuthGuard } from '../auth.guard.js';
 
 @ApiTags('User')
 @Controller('game-data/user')
@@ -18,6 +19,7 @@ export class UserController {
     return this.userService.getHighscore();
   }
 
+  @UseGuards(AuthGuard)
   @Delete('username')
   deleteUser(@Query('username') username: string): Promise<string> {
     return this.userService.deleteUser(username);

@@ -8,8 +8,10 @@ import { GameDataService } from '../services/game-data.service.js';
 
 import { UserController } from '../controllers/user.controller.js';
 import { ScoreController } from '../controllers/score.controller.js';
+import { AuthModule } from './auth.module.js';
 
 @Module({
+  imports: [AuthModule],
   controllers: [GameDataController, UserController, ScoreController],
   providers: [GameDataService, UserService, ScoreService, PrismaService],
 })

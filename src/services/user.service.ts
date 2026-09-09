@@ -33,13 +33,22 @@ export class UserService {
     return games;
   }
 
-  deleteUser(username: string): Promise<string> {
-    return this.prisma.gameData
-      .deleteMany({
-        where: {
-          username: username,
-        },
-      })
-      .then(() => `User ${username} deleted successfully`);
+  async deleteUser(username: string): Promise<string> {
+    const user = await this.prisma.gameData.findFirst({
+      where: {
+        username: username,
+      },
+    });
+    if (!user) {
+      throw new NotFoundException('Username does not exist');
+    } else {
+      return this.prisma.gameData
+        .deleteMany({
+          where: {
+            username: username,
+          },
+        })
+        .then(() => `User ${username} deleted successfully`);
+    }
   }
 }
