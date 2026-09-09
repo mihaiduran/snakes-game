@@ -32,4 +32,14 @@ export class UserService {
     }
     return games;
   }
+
+  deleteUser(username: string): Promise<string> {
+    return this.prisma.gameData
+      .deleteMany({
+        where: {
+          username: username,
+        },
+      })
+      .then(() => `User ${username} deleted successfully`);
+  }
 }
