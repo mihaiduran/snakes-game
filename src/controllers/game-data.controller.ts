@@ -9,12 +9,12 @@ export class GameDataController {
   constructor(private readonly gameDataService: GameDataService) {}
 
   @Get()
-  getGameData() {
+  getGameData(): Promise<CreateGameDataDto[]> {
     return this.gameDataService.getGameData();
   }
 
   @Put()
-  updateGameData(@Body() gameData: CreateGameDataDto) {
+  updateGameData(@Body() gameData: CreateGameDataDto): Promise<CreateGameDataDto | string> {
     return this.gameDataService.updateGameData(gameData);
   }
 }

@@ -6,19 +6,17 @@ import { PrismaService } from './prisma.service.js';
 export class GameDataService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getGameData() {
+  getGameData(): Promise<CreateGameDataDto[]> {
     return this.prisma.gameData.findMany();
   }
 
-  createGameData(newGameData: CreateGameDataDto) {
-    //create new game data based on the CreateGameDataDto
+  createGameData(newGameData: CreateGameDataDto): Promise<CreateGameDataDto> {
     return this.prisma.gameData.create({
       data: newGameData,
     });
   }
 
-  async updateGameData(newGameData: CreateGameDataDto) {
-    //create new game data based on the CreateGameDataDto
+  async updateGameData(newGameData: CreateGameDataDto): Promise<CreateGameDataDto | string> {
     const score = newGameData.score;
     const prevGameData = await this.prisma.gameData.findUnique({
       where: { username: newGameData.username },
@@ -30,7 +28,7 @@ export class GameDataService {
         data: newGameData,
       });
     } else if (prevGameData) {
-      return 'No New Highscore :(';
+      return 'no new highscore :(';
     } else {
       return this.createGameData(newGameData);
     }
