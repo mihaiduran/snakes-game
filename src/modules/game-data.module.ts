@@ -11,6 +11,6 @@ import { ScoreController } from '../controllers/score.controller.js';
 
 @Module({
   controllers: [GameDataController, UserController, ScoreController],
-  providers: [GameDataService, UserService, ScoreService, PrismaService]
+  providers: [GameDataService, UserService, ScoreService, PrismaService],
 })
 export class GameDataModule {}

@@ -1,21 +1,19 @@
-import { Controller, Get } from "@nestjs/common";
-import { ApiTags } from "@nestjs/swagger";
-import { ScoreService } from "../services/score.service.js";   
+import { Controller, Get } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { ScoreService } from '../services/score.service.js';
 
 @Controller('game-data/score')
 @ApiTags('Score')
 export class ScoreController {
-    constructor(private readonly ScoreService: ScoreService) { }
+  constructor(private readonly ScoreService: ScoreService) {}
 
-    @Get('latest')
-    getLatestScore() {
-        return this.ScoreService.getLatestScore();
-    }
+  @Get('latest')
+  getLatestScore() {
+    return this.ScoreService.getLatestScore();
+  }
 
-    @Get('leaderboard')
-    getLeaderboard() {
-        return this.ScoreService.getLeaderboard();
-    }
+  @Get('leaderboard')
+  getLeaderboard() {
+    return this.ScoreService.getLeaderboard();
+  }
 }
-
-    

@@ -17,7 +17,4 @@ export class GameDataController {
   updateGameData(@Body() gameData: CreateGameDataDto) {
     return this.gameDataService.updateGameData(gameData);
   }
-
-
 }
-//ich asfkjasdfjklöasdfjklöasdfjklöasdf
