@@ -1,12 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from './prisma.service.js';
 import { CreateGameDataDto } from '../dto/create-game-data.dto.js';
+import type { GameData } from '../generated/prisma/client.js';
 
 @Injectable()
 export class UserService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async getHighscore(): Promise<CreateGameDataDto> {
+  async getHighscore(): Promise<GameData> {
     const game = await this.prisma.gameData.findFirst({
       orderBy: {
         score: 'desc',
@@ -18,7 +19,7 @@ export class UserService {
     return game;
   }
 
-  async getUserHighscore(username: string): Promise<CreateGameDataDto> {
+  async getUserHighscore(username: string): Promise<GameData> {
     const games = await this.prisma.gameData.findFirst({
       where: {
         username: username,
