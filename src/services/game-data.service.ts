@@ -1,22 +1,23 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateGameDataDto } from '../dto/create-game-data.dto.js';
 import { PrismaService } from './prisma.service.js';
+import type { GameData } from '../generated/prisma/client.js';
 
 @Injectable()
 export class GameDataService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getGameData(): Promise<CreateGameDataDto[]> {
+  getGameData(): Promise<GameData[]> {
     return this.prisma.gameData.findMany();
   }
 
-  createGameData(newGameData: CreateGameDataDto): Promise<CreateGameDataDto> {
+  createGameData(newGameData: CreateGameDataDto): Promise<GameData> {
     return this.prisma.gameData.create({
       data: newGameData,
     });
   }
 
-  async updateGameData(newGameData: CreateGameDataDto): Promise<CreateGameDataDto | string> {
+  async updateGameData(newGameData: CreateGameDataDto): Promise<GameData | string> {
     const score = newGameData.score;
     const prevGameData = await this.prisma.gameData.findUnique({
       where: { username: newGameData.username },
