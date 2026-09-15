@@ -3,6 +3,7 @@ import { RegisterUserDto } from '../dto/register-user.dto.js';
 import { PrismaService } from './prisma.service.js';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
+import type { RegisterResponse, LoginResponse } from '../types/auth.types.js';
 
 @Injectable()
 export class AuthService {
@@ -11,7 +12,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async register(data: RegisterUserDto) {
+  async register(data: RegisterUserDto): Promise<RegisterResponse> {
     const hashedPassword = await bcrypt.hash(data.password, 10);
 
     const user = await this.prisma.user.create({
@@ -27,7 +28,7 @@ export class AuthService {
     };
   }
 
-  async login(data: RegisterUserDto) {
+  async login(data: RegisterUserDto): Promise<LoginResponse> {
     const user = await this.prisma.user.findUnique({
       where: {
         username: data.username,
