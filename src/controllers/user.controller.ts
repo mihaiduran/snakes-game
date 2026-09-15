@@ -10,7 +10,7 @@ import type { GameData } from '../generated/prisma/client.js';
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Get('username')
+  @Get('highscore/username')
   getUserHighscore(@Query('username') username: string): Promise<GameData> {
     return this.userService.getUserHighscore(username);
   }
