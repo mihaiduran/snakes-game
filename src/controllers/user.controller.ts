@@ -1,7 +1,6 @@
 import { Controller, Delete, Get, Query, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { UserService } from '../services/user.service.js';
-import { CreateGameDataDto } from '../dto/create-game-data.dto.js';
 import { AuthGuard } from '../auth.guard.js';
 import type { GameData } from '../generated/prisma/client.js';
 
