@@ -12,6 +12,7 @@ async function bootstrap() {
     .setDescription('The API for the Snakes game')
     .setVersion('1.0')
     .addTag('snakes')
+    .addBearerAuth()
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);

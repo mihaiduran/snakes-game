@@ -3,6 +3,7 @@ import { CreateGameDataDto } from '../dto/create-game-data.dto.js';
 import { GameDataService } from '../services/game-data.service.js';
 import type { GameData } from '../generated/prisma/client.js';
 import { AuthGuard } from '../auth.guard.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('game-data')
 export class GameDataController {
@@ -13,6 +14,7 @@ export class GameDataController {
     return this.gameDataService.getGameData();
   }
 
+  @ApiBearerAuth()
   @UseGuards(AuthGuard)
   @Put()
   updateGameData(@Body() gameData: CreateGameDataDto): Promise<GameData | string> {
