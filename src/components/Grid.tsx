@@ -1,5 +1,4 @@
 import Block from "./Block";      
-import { snake } from "../game/Snake";
 import { Position } from "@/types/Position";
 
 type GridProps = {

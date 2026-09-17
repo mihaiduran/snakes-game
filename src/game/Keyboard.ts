@@ -1,4 +1,4 @@
-import { movementSnake } from "./snake.keyboard";
+import { changeDirection } from "./snake.keyboard";
 import { pauseGame } from "./system.keyboard";
 
 export function handleKeyDown(event: KeyboardEvent, updateSnake: () => void) {
@@ -13,8 +13,7 @@ export function handleKeyDown(event: KeyboardEvent, updateSnake: () => void) {
     case "arrowdown":
     case "arrowleft":
     case "arrowright":
-      movementSnake(key.toLowerCase());
-      updateSnake();
+      changeDirection(key.toLowerCase());
       break;
 
     case "escape":

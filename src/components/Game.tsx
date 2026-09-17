@@ -1,18 +1,18 @@
 "use client";
 
 import Grid from "./Grid";
-import { snake } from "@/game/Snake";
+import { initSnake } from "@/game/Snake";
 import { createApplePosition } from "@/game/Apple";
 import { handleKeyDown } from "@/game/Keyboard";
 import { useEffect, useState } from "react";
-
+import { lastDirection, movementSnake } from "@/game/snake.keyboard";
 
 export default function Game() {
   const apple = createApplePosition();
-  const [snakeState, setSnake] = useState(snake);
+  const [snakeState, setSnake] = useState(initSnake);
   
   function updateSnake() {
-  setSnake([...snake]);
+  setSnake([...initSnake]);
 }
 
 
@@ -30,12 +30,23 @@ export default function Game() {
   }, []);
 
 
+  //Timer
+  useEffect(() => {
+    const timer = setInterval(() => {
+      movementSnake(lastDirection); //call movementSnake every 200ms
+      updateSnake();
+    }, 200);
+
+    return () => clearInterval(timer);
+  }, []);
+
+
 
 
 
   return (
     <>  
-      <header>
+      <header className="text-center">
         <h1><b>SnakesGame</b></h1>
       </header>
       
