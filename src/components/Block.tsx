@@ -10,7 +10,7 @@ function Block({ type }: BlockProps) {
   }
 
   if (type === "apple") {
-    color = "bg-[#3B913B]";
+    color = "bg-[#FF6666]";
   }
 
   return (
