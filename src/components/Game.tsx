@@ -7,21 +7,13 @@ export default function Game() {
   
   return (
     <>  
-        <header>
-          <h1><b>SnakesGame</b></h1>
-        </header>
+      <header>
+        <h1><b>SnakesGame</b></h1>
+      </header>
       
-        <main className="flex min-h-screen items-center justify-center">
-
-          <Grid snake={snake} apple={apple} />
-
-
-            
-
-
-            
-
-        </main>
+      <main className="flex min-h-screen items-center justify-center">
+        <Grid snake={snake} apple={apple} />
+      </main>
     </>
 
   );
