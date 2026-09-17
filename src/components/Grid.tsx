@@ -28,12 +28,14 @@ export default function Grid({ snake, apple }: GridProps) {
                 (position) => position.x === x && position.y === y
             );
             
-            if (apple.x === x && apple.y === y) {
-                type = "apple";
-            }
             if (isSnake){
                 type = "snake";
             }
+
+            if (apple.x === x && apple.y === y) {
+                type = "apple";
+            }
+
 
             return <Block key={index} type={type} />;
         })}
