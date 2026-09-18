@@ -35,7 +35,7 @@ export default function Game() {
     const timer = setInterval(() => {
       movementSnake(lastDirection); //call movementSnake every 200ms
       updateSnake();
-    }, 200);
+    }, 100);
 
     return () => clearInterval(timer);
   }, []);
