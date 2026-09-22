@@ -1,7 +1,7 @@
 "use client";
 
 import Grid from "./Grid";
-import { initSnake } from "@/game/Snake";
+import { initSnake, checkLast } from "@/game/Snake";
 import { apples, checkApple } from "@/game/Apple";
 import { handleKeyDown } from "@/game/Keyboard";
 import { useEffect, useState } from "react";
@@ -36,6 +36,7 @@ export default function Game() {
       movementSnake(lastDirection); //call movementSnake every 200ms
       updateSnake();
       checkApple();
+      checkLast();
     }, 100);
 
     return () => clearInterval(timer);
