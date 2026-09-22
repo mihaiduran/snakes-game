@@ -50,7 +50,7 @@ export default function Game() {
         <h1><b>SnakesGame</b></h1>
       </header>
       
-      <main className="flex min-h-screen items-center justify-center">
+      <main className="flex min-h-screen items-center justify-center bg-black">
         <Grid snake={snakeState} apple={apple} />
       </main>
     </>
