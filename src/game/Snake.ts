@@ -34,7 +34,7 @@ export function checkLast() {
       initSnake[initSnake.length - 1].x === eatenApples[i].x &&
       initSnake[initSnake.length - 1].y === eatenApples[i].y
     ) {
-      growUntil = initSnake.length + 10;
+      growUntil = initSnake.length + 4;
 
       eatenApples.splice(i, 1);
     }
