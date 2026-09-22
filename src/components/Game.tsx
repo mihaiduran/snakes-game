@@ -40,8 +40,7 @@ export default function Game() {
       checkLast();
       updateSnake();
       if (checkCollision()) {
-        alert("Game Over :(");
-        window.location.reload();
+        window.location.href = "/game-over";
       }
 
     }, 100);
