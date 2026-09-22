@@ -1,19 +1,31 @@
 "use client";
 
 import Grid from "./Grid";
-import { initSnake, checkLast } from "@/game/Snake";
+import { initSnake, checkLast, checkCollision } from "@/game/Snake";
 import { apples, checkApple } from "@/game/Apple";
 import { handleKeyDown } from "@/game/Keyboard";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { lastDirection, movementSnake } from "@/game/snake.keyboard";
-import { checkCollision } from "@/game/Snake";
+
+
+
+
+
+
+
 
 export default function Game() {
   const apple = apples[0];
   const [snakeState, setSnake] = useState(initSnake);
+  const [score, setScore] = useState(0);
+  const scoreRef = useRef(0);
   
   function updateSnake() {
   setSnake([...initSnake]);
+}
+ function increaseScore() {
+  scoreRef.current += 1;
+  setScore(score => score + 1);
 }
 
 
@@ -36,11 +48,14 @@ export default function Game() {
     const timer = setInterval(() => {
       movementSnake(lastDirection); //call movementSnake every 200ms
       
-      checkApple();
+      if (checkApple()) {
+        increaseScore();
+      }
+
       checkLast();
       updateSnake();
       if (checkCollision()) {
-        window.location.href = "/game-over";
+        window.location.href = `/game-over?score=${scoreRef.current}`;
       }
 
     }, 100);
@@ -58,7 +73,8 @@ export default function Game() {
         <h1><b>SnakesGame</b></h1>
       </header>
       
-      <main className="flex min-h-screen items-center justify-center bg-white">
+      <main className="flex min-h-screen items-center justify-center bg-black">
+        <p>Score: {score}</p>
         <Grid snake={snakeState} apple={apple} />
       </main>
     </>

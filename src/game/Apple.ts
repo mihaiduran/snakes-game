@@ -19,12 +19,14 @@ export function createApplePosition(index: number) {
   }
 }
 
-export function checkApple() {
+export function checkApple(): boolean {
   for (let i = 0; i < apples.length; i++) {
     if (initSnake[0].x === apples[i].x && initSnake[0].y === apples[i].y) {
       eatenApples.push({ ...apples[i] });
 
       createApplePosition(i);
+      return true;
     }
   }
+  return false;
 }
