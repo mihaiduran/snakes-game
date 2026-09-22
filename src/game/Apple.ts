@@ -9,6 +9,14 @@ export function createApplePosition(index: number) {
     x: Math.floor(Math.random() * 30),
     y: Math.floor(Math.random() * 30),
   };
+
+  const appleOnsSnake = initSnake.some(
+    (segment) => segment.x === apples[index].x && segment.y === apples[index].y,
+  );
+
+  if (appleOnsSnake) {
+    createApplePosition(index);
+  }
 }
 
 export function checkApple() {
