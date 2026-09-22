@@ -14,7 +14,7 @@ export function getGridSize(){
 }
 
 
-export default function Grid({ snake, apple }: GridProps) {
+export default function Grid({ snake }: GridProps) {
     return(
         <div
             className="grid border-2 border-black"

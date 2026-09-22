@@ -6,6 +6,7 @@ import { apples, checkApple } from "@/game/Apple";
 import { handleKeyDown } from "@/game/Keyboard";
 import { useEffect, useState } from "react";
 import { lastDirection, movementSnake } from "@/game/snake.keyboard";
+import { checkCollision } from "@/game/Snake";
 
 export default function Game() {
   const apple = apples[0];
@@ -30,13 +31,19 @@ export default function Game() {
   }, []);
 
 
-  //Timer
+  //Game Tick
   useEffect(() => {
     const timer = setInterval(() => {
       movementSnake(lastDirection); //call movementSnake every 200ms
-      updateSnake();
+      
       checkApple();
       checkLast();
+      updateSnake();
+      if (checkCollision()) {
+        alert("Game Over :(");
+        window.location.reload();
+      }
+
     }, 100);
 
     return () => clearInterval(timer);

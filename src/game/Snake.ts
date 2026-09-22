@@ -2,14 +2,9 @@ import { Position } from "../types/Position";
 import { eatenApples } from "./Apple";
 
 export const initSnake: Position[] = [
-  { x: 5, y: 8 },
-  { x: 4, y: 8 },
-  { x: 3, y: 8 },
-  { x: 2, y: 8 },
-  { x: 1, y: 8 },
   { x: 0, y: 8 },
-  { x: 6, y: 8 },
-  { x: 7, y: 8 },
+  { x: -1, y: 8 },
+  { x: -2, y: 8 },
 ];
 
 let growUntil: number = 0;
@@ -39,4 +34,15 @@ export function checkLast() {
       eatenApples.splice(i, 1);
     }
   }
+}
+
+export function checkCollision(): boolean {
+  const head = initSnake[0];
+
+  for (let i = 1; i < initSnake.length; i++) {
+    if (head.x === initSnake[i].x && head.y === initSnake[i].y) {
+      return true;
+    }
+  }
+  return false;
 }
