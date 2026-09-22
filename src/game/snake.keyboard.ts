@@ -8,8 +8,6 @@ export function changeDirection(direction: string) {
 }
 
 export function movementSnake(direction: string) {
-  const newSnake = [...initSnake];
-
   for (let i = initSnake.length - 1; i > 0; i--) {
     initSnake[i].x = initSnake[i - 1].x;
     initSnake[i].y = initSnake[i - 1].y;
@@ -32,7 +30,7 @@ export function movementSnake(direction: string) {
         initSnake[0].y += 1;
       }
       break;
-    case "ArrowLeft":
+    case "arrowleft":
     case "a":
       if (initSnake[0].x <= 0) {
         initSnake[0].x = getGridSize() - 1;
@@ -40,7 +38,7 @@ export function movementSnake(direction: string) {
         initSnake[0].x -= 1;
       }
       break;
-    case "ArrowRight":
+    case "arrowright":
     case "d":
       if (initSnake[0].x >= getGridSize() - 1) {
         initSnake[0].x = 0;
