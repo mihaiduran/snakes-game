@@ -1,5 +1,7 @@
+import { apples } from "@/game/Apple";
 import Block from "./Block";      
 import { Position } from "@/types/Position";
+
 
 type GridProps = {
   snake: Position[];
@@ -36,7 +38,11 @@ export default function Grid({ snake, apple }: GridProps) {
                 type = "snake";
             }
 
-            if (apple.x === x && apple.y === y) {
+            const isApple = apples.some(
+                (apple) => apple.x === x && apple.y === y
+            );
+
+            if (isApple) {
                 type = "apple";
             }
 

@@ -2,13 +2,13 @@
 
 import Grid from "./Grid";
 import { initSnake } from "@/game/Snake";
-import { createApplePosition } from "@/game/Apple";
+import { apples, checkApple } from "@/game/Apple";
 import { handleKeyDown } from "@/game/Keyboard";
 import { useEffect, useState } from "react";
 import { lastDirection, movementSnake } from "@/game/snake.keyboard";
 
 export default function Game() {
-  const apple = createApplePosition();
+  const apple = apples[0];
   const [snakeState, setSnake] = useState(initSnake);
   
   function updateSnake() {
@@ -35,6 +35,7 @@ export default function Game() {
     const timer = setInterval(() => {
       movementSnake(lastDirection); //call movementSnake every 200ms
       updateSnake();
+      checkApple();
     }, 100);
 
     return () => clearInterval(timer);

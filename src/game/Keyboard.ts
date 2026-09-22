@@ -3,6 +3,7 @@ import { pauseGame } from "./system.keyboard";
 
 export function handleKeyDown(event: KeyboardEvent, updateSnake: () => void) {
   const key = event.key;
+  event.preventDefault();
 
   switch (key.toLowerCase()) {
     case "w":
