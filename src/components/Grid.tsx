@@ -6,6 +6,11 @@ type GridProps = {
   apple: Position;
 };
 
+const GRID_LENGTH = 900;
+export function getGridSize(){
+    return Math.sqrt(GRID_LENGTH);
+}
+
 
 export default function Grid({ snake, apple }: GridProps) {
     return(
@@ -17,9 +22,9 @@ export default function Grid({ snake, apple }: GridProps) {
         >
 
 
-        {Array.from({ length: 900 }).map((_, index) => {
+        {Array.from({ length: GRID_LENGTH }).map((_, index) => {
             const x = index % 30;
-            const y = Math.floor(index / 30);
+            const y = Math.floor(index / getGridSize());
             
             let type: "empty" | "snake" | "apple" = "empty";
 

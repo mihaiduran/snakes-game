@@ -1,4 +1,5 @@
 import { initSnake } from "./Snake";
+import { getGridSize } from "@/components/Grid";
 
 export let lastDirection = "d";
 
@@ -17,24 +18,36 @@ export function movementSnake(direction: string) {
   switch (direction) {
     case "arrowup":
     case "w":
-      initSnake[0].y -= 1;
+      if (initSnake[0].y <= 0) {
+        initSnake[0].y = getGridSize() - 1;
+      } else {
+        initSnake[0].y -= 1;
+      }
       break;
-
     case "arrowdown":
     case "s":
-      initSnake[0].y += 1;
+      if (initSnake[0].y >= getGridSize() - 1) {
+        initSnake[0].y = 0;
+      } else {
+        initSnake[0].y += 1;
+      }
       break;
-
     case "ArrowLeft":
     case "a":
-      initSnake[0].x -= 1;
+      if (initSnake[0].x <= 0) {
+        initSnake[0].x = getGridSize() - 1;
+      } else {
+        initSnake[0].x -= 1;
+      }
       break;
-
     case "ArrowRight":
     case "d":
-      initSnake[0].x += 1;
+      if (initSnake[0].x >= getGridSize() - 1) {
+        initSnake[0].x = 0;
+      } else {
+        initSnake[0].x += 1;
+      }
       break;
-
     default:
       break;
   }
