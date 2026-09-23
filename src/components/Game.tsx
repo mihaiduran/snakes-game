@@ -73,9 +73,12 @@ export default function Game() {
         <h1><b>SnakesGame</b></h1>
       </header>
       
-      <main className="flex min-h-screen items-center justify-center bg-white">
+      <main>
         <p>Score: {score}</p>
-        <Grid snake={snakeState} apple={apple} />
+        <section className="flex min-h-screen items-center justify-center bg-white">
+          <Grid snake={snakeState} apple={apple} />
+        </section>
+        
       </main>
     </>
 

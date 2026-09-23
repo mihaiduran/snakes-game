@@ -1,0 +1,31 @@
+export async function login(username: string, password: string) {
+  const response = await fetch("http://localhost:3001/auth/login", {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+    },
+
+    body: JSON.stringify({
+      username: username,
+      password: password,
+    }),
+  });
+
+  const data = await response.json();
+
+  return data;
+}
+
+export function getUsername(): string | null {
+  const token = localStorage.getItem("token");
+  if (!token) return null;
+
+  const payload = token.split(".")[1];
+  const decodedPayload = JSON.parse(atob(payload));
+  return decodedPayload.username;
+}
+
+export function logout() {
+  localStorage.removeItem("token");
+}

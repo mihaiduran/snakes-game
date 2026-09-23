@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function OptionsPage() {
   return (
-    <main>
+    <main className="text-center">
       <h1>Options</h1>
 
       <Link href="/">
