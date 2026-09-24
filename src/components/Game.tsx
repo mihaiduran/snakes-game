@@ -1,11 +1,13 @@
 "use client";
 
 import Grid from "./Grid";
-import { initSnake, checkLast, checkCollision } from "@/game/Snake";
+import { initSnake, checkLast, checkCollision, resetSnake } from "@/game/Snake";
 import { apples, checkApple } from "@/game/Apple";
 import { handleKeyDown } from "@/game/Keyboard";
 import { useEffect, useState, useRef } from "react";
 import { lastDirection, movementSnake } from "@/game/snake.keyboard";
+import { updateGameData } from "@/services/gameDataService";
+import { getUsername } from "@/services/authService";
 
 
 
@@ -45,8 +47,10 @@ export default function Game() {
 
   //Game Tick
   useEffect(() => {
-    const timer = setInterval(() => {
-      movementSnake(lastDirection); //call movementSnake every 200ms
+    resetSnake();
+    updateSnake();
+    const timer = setInterval(async() => {
+      movementSnake(lastDirection); //call movementSnake every tick
       
       if (checkApple()) {
         increaseScore();
@@ -55,7 +59,15 @@ export default function Game() {
       checkLast();
       updateSnake();
       if (checkCollision()) {
-        window.location.href = `/game-over?score=${scoreRef.current}`;
+        const username = getUsername();
+
+
+        const result = username
+        ? await updateGameData(username, scoreRef.current)
+        : undefined;
+
+      window.location.href =
+        `/game-over?score=${scoreRef.current}&highscore=${result?.gameData.score ?? 0}&newHighscore=${result?.newHighscore ?? false}`;
       }
 
     }, 100);
@@ -70,7 +82,7 @@ export default function Game() {
   return (
     <>  
       <header className="text-center">
-        <h1><b>SnakesGame</b></h1>
+        <h1>Snakes Game</h1>
       </header>
       
       <main>

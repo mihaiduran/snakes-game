@@ -46,3 +46,8 @@ export function checkCollision(): boolean {
   }
   return false;
 }
+
+export function resetSnake() {
+  initSnake.length = 0;
+  initSnake.push({ x: 0, y: 8 }, { x: -1, y: 8 }, { x: -2, y: 8 });
+}
