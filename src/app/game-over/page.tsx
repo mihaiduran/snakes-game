@@ -5,14 +5,32 @@ import { useSearchParams } from "next/navigation";
 
 export default function GameOverPage() {
     const searchParams = useSearchParams();
-    const score = searchParams.get("score");
+    const score = Number(searchParams.get("score"));
+    const highscore = Number(searchParams.get("highscore")); 
   
+    const newHighscore = searchParams.get("newHighscore") === "true";
   
     return (
     <main className="text-center">
       <h1>GAME OVER</h1>
 
-      <p>Score: {score}</p>
+
+      {newHighscore ? (
+        <>
+          <p>New Highscore</p>
+          <p>Score: {score}</p>
+        </>
+      ) : (
+        <>
+          <p>Score: {score}</p>
+          <p>Your Highscore: {highscore}</p>
+        </>
+        
+      )}
+
+
+
+      
 
       <div className="flex flex-col items-center gap-2">
         <Link href="/game">
