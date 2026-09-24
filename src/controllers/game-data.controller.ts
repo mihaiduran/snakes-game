@@ -17,7 +17,7 @@ export class GameDataController {
   @ApiBearerAuth()
   @UseGuards(AuthGuard)
   @Put()
-  updateGameData(@Body() gameData: CreateGameDataDto): Promise<GameData> {
+  updateGameData(@Body() gameData: CreateGameDataDto) {
     return this.gameDataService.updateGameData(gameData);
   }
 }

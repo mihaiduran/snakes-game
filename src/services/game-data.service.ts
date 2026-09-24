@@ -17,21 +17,35 @@ export class GameDataService {
     });
   }
 
-  async updateGameData(newGameData: CreateGameDataDto): Promise<GameData> {
+  async updateGameData(newGameData: CreateGameDataDto) {
     const score = newGameData.score;
+
     const prevGameData = await this.prisma.gameData.findUnique({
       where: { username: newGameData.username },
     });
 
-    if (prevGameData && score >= prevGameData.score) {
-      return await this.prisma.gameData.update({
+    if (prevGameData && score > prevGameData.score) {
+      const gameData = await this.prisma.gameData.update({
         where: { username: newGameData.username },
         data: newGameData,
       });
+
+      return {
+        gameData: gameData,
+        newHighscore: true,
+      };
     } else if (prevGameData) {
-      return prevGameData;
+      return {
+        gameData: prevGameData,
+        newHighscore: false,
+      };
     } else {
-      return this.createGameData(newGameData);
+      const gameData = await this.createGameData(newGameData);
+
+      return {
+        gameData: gameData,
+        newHighscore: true,
+      };
     }
   }
 }
