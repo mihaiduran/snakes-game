@@ -8,6 +8,7 @@ import { useEffect, useState, useRef } from "react";
 import { lastDirection, movementSnake } from "@/game/snake.keyboard";
 import { updateGameData } from "@/services/gameDataService";
 import { getUsername } from "@/services/authService";
+import { PagesDevOverlayBridge } from "next/dist/next-devtools/userspace/pages/pages-dev-overlay-setup";
 
 
 
@@ -21,6 +22,8 @@ export default function Game() {
   const [snakeState, setSnake] = useState(initSnake);
   const [score, setScore] = useState(0);
   const scoreRef = useRef(0);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
   
   function updateSnake() {
   setSnake([...initSnake]);
@@ -34,6 +37,11 @@ export default function Game() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        pausedRef.current = !pausedRef.current;
+        setPaused(pausedRef.current);
+        return;
+      }
       handleKeyDown(event, updateSnake);
     }
 
@@ -50,6 +58,7 @@ export default function Game() {
     resetSnake();
     updateSnake();
     const timer = setInterval(async() => {
+      if(pausedRef.current) return;
       movementSnake(lastDirection); //call movementSnake every tick
       
       if (checkApple()) {
@@ -67,14 +76,13 @@ export default function Game() {
         : undefined;
 
       window.location.href =
-        `/game-over?score=${scoreRef.current}&highscore=${result?.gameData.score ?? 0}&newHighscore=${result?.newHighscore ?? false}`;
+        `/game-over?score=${scoreRef.current}&highscore=${result?.gameData?.score ?? scoreRef.current}&newHighscore=${result?.newHighscore ?? false}`;
       }
 
     }, 100);
 
     return () => clearInterval(timer);
   }, []);
-
 
 
 
