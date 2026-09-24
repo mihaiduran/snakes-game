@@ -1,7 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { ScoreService } from '../services/score.service.js';
-import { CreateGameDataDto } from '../dto/create-game-data.dto.js';
 import type { GameData } from '../generated/prisma/client.js';
 
 @Controller('game-data/score')

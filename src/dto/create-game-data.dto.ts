@@ -7,8 +7,4 @@ export class CreateGameDataDto {
   @IsNumber()
   @Min(0)
   score: number;
-
-  @IsNumber()
-  @Min(0)
-  time: number;
 }

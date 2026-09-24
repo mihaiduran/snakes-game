@@ -17,7 +17,7 @@ export class GameDataService {
     });
   }
 
-  async updateGameData(newGameData: CreateGameDataDto): Promise<GameData | string> {
+  async updateGameData(newGameData: CreateGameDataDto): Promise<GameData> {
     const score = newGameData.score;
     const prevGameData = await this.prisma.gameData.findUnique({
       where: { username: newGameData.username },
@@ -29,7 +29,7 @@ export class GameDataService {
         data: newGameData,
       });
     } else if (prevGameData) {
-      return 'no new highscore :(';
+      return prevGameData;
     } else {
       return this.createGameData(newGameData);
     }
