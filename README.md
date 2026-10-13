@@ -64,6 +64,7 @@ Before running the project, make sure you have:
 Create a `.env` file in the project root with the following values:
 
 ```env
+DATABASE_URL="mysql://snakes:snakes_password@localhost:3306/snakes"
 DATABASE_HOST=localhost
 DATABASE_PORT=3306
 DATABASE_USERNAME=snakes
