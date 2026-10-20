@@ -24,28 +24,29 @@ export class GameDataService {
       where: { username: newGameData.username },
     });
 
-    if (prevGameData && score > prevGameData.score) {
-      const gameData = await this.prisma.gameData.update({
-        where: { username: newGameData.username },
-        data: newGameData,
-      });
-
-      return {
-        gameData: gameData,
-        newHighscore: true,
-      };
-    } else if (prevGameData) {
-      return {
-        gameData: prevGameData,
-        newHighscore: false,
-      };
-    } else {
+    if (!prevGameData) {
       const gameData = await this.createGameData(newGameData);
-
       return {
         gameData: gameData,
         newHighscore: true,
       };
     }
+
+    if (score <= prevGameData.score) {
+      return {
+        gameData: prevGameData,
+        newHighscore: false,
+      };
+    }
+
+    const gameData = await this.prisma.gameData.update({
+      where: { username: newGameData.username },
+      data: newGameData,
+    });
+
+    return {
+      gameData: gameData,
+      newHighscore: true,
+    };
   }
 }
