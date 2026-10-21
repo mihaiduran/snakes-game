@@ -1,15 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { getUsername, logout } from "@/services/authService";
 import Link from "next/link";
 
 export default function Header() {
   const [username, setUsername] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setUsername(getUsername());
+
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   function handleLogout() {
@@ -23,7 +36,7 @@ export default function Header() {
       <h1 className="text-xs">SNAKES GAME</h1>
 
       {username ? (
-        <div className="relative">
+        <div ref={menuRef} className="relative">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="flex cursor-pointer items-center gap-2"
