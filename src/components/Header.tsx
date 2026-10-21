@@ -33,10 +33,15 @@ export default function Header() {
 
   return (
     <header className="flex items-center justify-between border-b border-black/20 px-8 py-2">
-      <h1 className="text-xs">SNAKES GAME</h1>
+      <Link href="/" className="text-xs hover:opacity-70 transtion-opacity">
+        SNAKES GAME
+      </Link>
 
       {username ? (
-        <div ref={menuRef} className="relative">
+        <div
+          ref={menuRef}
+          className="relative hover:opacity-80 transtion-opacity"
+        >
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="flex cursor-pointer items-center gap-2"
