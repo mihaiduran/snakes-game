@@ -17,7 +17,7 @@ export default function Grid({ snake }: GridProps) {
     <div
       className="grid border-2 border-black"
       style={{
-        gridTemplateColumns: "repeat(30, 20px)",
+        gridTemplateColumns: "repeat(30, max-content)",
       }}
     >
       {Array.from({ length: GRID_LENGTH }).map((_, index) => {
