@@ -12,4 +12,4 @@ export default function OptionsPage() {
       </Link>
     </main>
   );
-}
+} 
