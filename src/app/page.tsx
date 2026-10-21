@@ -1,68 +1,23 @@
-"use client";
-
 import Link from "next/link";
-import { getUsername, logout } from "@/services/authService";
-import {useEffect, useState} from "react";
 
 export default function Home() {
-  const [username, setUsername] = useState<string | null>(null);
+  return (
+    <main className="flex min-h-[85vh] flex-col items-center justify-center gap-8">
+      <h1 className="text-5xl">SNAKES GAME</h1>
 
-  useEffect(() => {
-    setUsername(getUsername());
-
-    
-  }, []);
-//logout hinzufügen
-function handleLogout() {
-      logout();
-      setUsername(null);
-    }
-
-  return(
-    <main className="text-center">
-      <h1>Snakes Game</h1>
-
-      {username ? (
-  <div>
-    <p>👤 {username}</p>
-    <button className="border" onClick={handleLogout}>
-      logout
-    </button>
-  </div>
-) : (
-  <Link href="/login">
-    <button className="border">
-      login
-    </button>
-  </Link>
-)}
-      
-
-
-      <div className="flex flex-col items-center gap-2">
-        <Link href="/game">
-          <button className="border">
-            [START GAME]
-          </button>
+      <nav className="flex flex-col items-center gap-4">
+        <Link href="/game" className="">
+          START GAME
         </Link>
 
-        <Link href="/leaderboard">
-          <button className="border">
-            [LEADERBOEARD]
-          </button>
+        <Link href="/leaderboard" className="">
+          LEADERBOARD
         </Link>
 
-        <Link href="/options">
-          <button className="border">
-            [OPTIONS]
-          </button>
+        <Link href="/options" className="">
+          OPTIONS
         </Link>
-
-        
-      </div>
-      
-
-
+      </nav>
     </main>
   );
 }
