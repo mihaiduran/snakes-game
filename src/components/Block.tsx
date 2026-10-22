@@ -16,7 +16,7 @@ function Block({ type }: BlockProps) {
   }
 
   return (
-    <div className={`h-[14px] w-[14px] border-[2px] border-white ${color}`} />
+    <div className={`h-[20px] w-[20px] border-[3px] border-white ${color}`} />
   );
 }
 export default Block;
