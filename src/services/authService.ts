@@ -44,9 +44,19 @@ export function getUsername(): string | null {
   const token = localStorage.getItem("token");
   if (!token) return null;
 
-  const payload = token.split(".")[1];
-  const decodedPayload = JSON.parse(atob(payload));
-  return decodedPayload.username;
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+
+    if (!payload.exp || Date.now() >= payload.exp * 1000) {
+      logout();
+      return null;
+    }
+
+    return payload.username;
+  } catch {
+    logout();
+    return null;
+  }
 }
 
 export function logout() {
