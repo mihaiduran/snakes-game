@@ -20,7 +20,18 @@ export default function Header() {
 
     document.addEventListener("mousedown", handleClickOutside);
 
+    const interval = setInterval(() => {
+      const currentUsername = getUsername();
+
+      setUsername(currentUsername);
+
+      if (!currentUsername) {
+        setMenuOpen(false);
+      }
+    }, 1000);
+
     return () => {
+      clearInterval(interval);
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
