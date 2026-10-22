@@ -18,6 +18,9 @@ export default function Game() {
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   const [highscore, setHighscore] = useState(0);
+  const [leaderboard, setLeaderboard] = useState<
+    { username: string; score: number }[]
+  >([]);
 
   function updateSnake() {
     setSnake([...initSnake]);
@@ -28,6 +31,20 @@ export default function Game() {
   }
 
   useEffect(() => {
+    async function loadLeaderboard() {
+      const data = await getLeaderboard();
+
+      setLeaderboard(
+        data
+          .sort(
+            (a: { score: number }, b: { score: number }) => b.score - a.score,
+          )
+          .slice(0, 5),
+      );
+    }
+
+    loadLeaderboard();
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         pausedRef.current = !pausedRef.current;
@@ -88,24 +105,20 @@ export default function Game() {
 
   return (
     <>
-      <main className="flex min-h-[calc(100vh-48px)] items-center justify-center gap-8 px-6">
-        <aside className="w-40 shrink-0 space-y-6 -translate-y-29 -translate-x-5">
+      <main className="flex min-h-[calc(100vh-48px)] items-start justify-center gap-6 px-6 pt-30">
+        <aside className="w-40 shrink-0 space-y-6 text-right">
           <section>
-            <h2 className="mb-3 text-[20px] text-black translate-x-20">
-              SCORE
-            </h2>
-            <p className="text-5xl tabular-nums translate-x-10">
+            <h2 className="mb-3 text-[20px] text-black">SCORE</h2>
+            <p className="text-5xl tabular-nums">
               {String(score).padStart(3, "0")}
             </p>
           </section>
 
-          {/* < div className="h-px w-full bg-black translate-x-5" /> */}
+          {/* < div className="h-px w-full bg-black" /> */}
 
           <section>
-            <h2 className="mb-3 text-[10px] text-black translate-x-12">
-              PERSONAL BEST
-            </h2>
-            <p className="text-3xl tabular-nums translate-x-22">
+            <h2 className="mb-3 text-[10px] text-black">PERSONAL BEST</h2>
+            <p className="text-3xl tabular-nums">
               {String(highscore).padStart(3, "0")}
             </p>
           </section>
@@ -115,8 +128,28 @@ export default function Game() {
           <Grid snake={snakeState} apple={apple} />
         </section>
 
-        <aside className="w-40 shrink-0">
-          <h2>Leaderboard</h2>
+        <aside className="w-90 shrink-0">
+          <h2 className="mb-6 text-[25px]">TOP 5 PLAYERS</h2>
+
+          <div className="space-y-4 border-2 border-black p-4">
+            {leaderboard.map((player, index) => {
+              const isYou = player.username === getUsername();
+
+              return (
+                <div
+                  key={player.username}
+                  className={`flex justify-between items-center gap-3 p-2 text-[15px] ${
+                    isYou ? "border-2 border-black" : ""
+                  }`}
+                >
+                  <span>
+                    #{index + 1} {player.username}
+                  </span>
+                  <span>{player.score}</span>
+                </div>
+              );
+            })}
+          </div>
         </aside>
       </main>
     </>
