@@ -138,14 +138,28 @@ export default function Game() {
               return (
                 <div
                   key={player.username}
-                  className={`flex justify-between items-center gap-3 p-2 text-[15px] ${
+                  className={`relative justify-between flex items-center gap-3 p-2 text-[15px] ${
                     isYou ? "border-2 border-black" : ""
                   }`}
                 >
-                  <span>
+                  <span className="flex items-center gap-2">
                     #{index + 1} {player.username}
+                    {index === 0 && (
+                      <svg
+                        className="w-6 h-6"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path d="M21 21H3v-2h18v2ZM5 5h2v2H5v8h14V7h-2V5h2V3h2v14H3V3h2v2Zm4 4H7V7h2v2Zm8 0h-2V7h2v2Zm-6-2H9V5h2v2Zm4 0h-2V5h2v2Zm-2-2h-2V3h2v2Z" />
+                      </svg>
+                    )}
                   </span>
-                  <span>{player.score}</span>
+                  <p>{player.score}</p>
+
+                  {isYou && (
+                    <span className="absolute -right-20 top-1/2]">YOU</span>
+                  )}
                 </div>
               );
             })}
