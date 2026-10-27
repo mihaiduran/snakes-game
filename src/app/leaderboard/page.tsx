@@ -10,8 +10,11 @@ export default function LeaderboardPage() {
         <Leaderboard />
       </div>
 
-      <Link href="/">
-        <button className="border">BACK</button>
+      <Link
+        href="/"
+        className="group transition-transform duration-100 hover:scale-110 active:scale-95"
+      >
+        &gt; BACK &lt;
       </Link>
     </main>
   );
