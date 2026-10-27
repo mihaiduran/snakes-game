@@ -40,6 +40,7 @@ export default function Header() {
     logout();
     setUsername(null);
     setMenuOpen(false);
+    window.location.reload();
   }
 
   return (
