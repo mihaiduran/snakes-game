@@ -5,7 +5,11 @@ import { initSnake, checkLast, checkCollision, resetSnake } from "@/game/Snake";
 import { apples, checkApple } from "@/game/Apple";
 import { handleKeyDown } from "@/game/Keyboard";
 import { useEffect, useState, useRef } from "react";
-import { lastDirection, movementSnake } from "@/game/snake.keyboard";
+import {
+  lastDirection,
+  movementSnake,
+  resetDirection,
+} from "@/game/snake.keyboard";
 import { updateGameData } from "@/services/gameDataService";
 import { getUsername } from "@/services/authService";
 import { getLeaderboard } from "@/services/gameDataService";
@@ -23,6 +27,7 @@ export default function Game() {
   >([]);
 
   function updateSnake() {
+    console.log("Rendered snake length:", initSnake.length);
     setSnake([...initSnake]);
   }
   function increaseScore() {
@@ -53,7 +58,13 @@ export default function Game() {
       }
       handleKeyDown(event, updateSnake);
     }
+
     resetSnake();
+    resetDirection();
+    scoreRef.current = 0;
+    setScore(0);
+    pausedRef.current = false;
+    setPaused(false);
     updateSnake();
     const timer = setInterval(async () => {
       if (pausedRef.current) return;
@@ -99,9 +110,6 @@ export default function Game() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
-
-  //Game Tick
-  useEffect(() => {}, []);
 
   return (
     <>

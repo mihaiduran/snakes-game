@@ -4,6 +4,11 @@ import { getGridSize } from "@/components/Grid";
 export let lastDirection = "d";
 let currentDirection = "d";
 
+export function resetDirection() {
+  lastDirection = "d";
+  currentDirection = "d";
+}
+
 export function changeDirection(direction: string) {
   if (
     (currentDirection === "arrowup" && direction === "arrowdown") ||
