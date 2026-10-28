@@ -24,7 +24,6 @@ export class ScoreService {
       orderBy: {
         score: 'desc',
       },
-      take: 10,
     });
   }
 }
