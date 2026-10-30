@@ -65,11 +65,11 @@ export default function Leaderboard() {
         </p>
       </aside>
 
-      <div className="w-[450px] h-[500px] overflow-y-auto border-2 border-black p-2">
+      <div className="w-[450px] h-[500px] overflow-y-auto border-2 border-foreground p-2">
         {gameData.map((player, index) => (
           <div
             className={`flex items-center justify-between items-start p-3 ${
-              player.username === username ? "border-2 border-black" : ""
+              player.username === username ? "border-2 border-foreground" : ""
             }`}
             key={player.id}
           >

@@ -44,7 +44,7 @@ export default function Header() {
   }
 
   return (
-    <header className="flex items-center justify-between border-b border-black/20 px-8 py-2">
+    <header className="flex items-center justify-between border-b border-foreground/20 px-8 py-2">
       <Link href="/" className="text-xs hover:opacity-70 transtion-opacity">
         SNAKES GAME
       </Link>
@@ -74,10 +74,10 @@ export default function Header() {
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 top-full z-20 mt-3 border border-black/20 bg-background p-2 shadow-sm">
+            <div className="absolute right-0 top-full z-20 mt-3 border border-foreground/20 bg-background p-2 shadow-sm">
               <button
                 onClick={handleLogout}
-                className="cursor-pointer px-4 py-2 text-xs hover:bg-black/5"
+                className="cursor-pointer px-4 py-2 text-xs hover:bg-foreground/5"
               >
                 LOGOUT
               </button>

@@ -3,7 +3,7 @@ type BlockProps = {
 };
 
 function Block({ type }: BlockProps) {
-  let color = "bg-white";
+  let color = "bg-background";
 
   if (type === "snake") {
     color = "bg-[#91CE77]";
@@ -16,7 +16,7 @@ function Block({ type }: BlockProps) {
   }
 
   return (
-    <div className={`h-[20px] w-[20px] border-[3px] border-white ${color}`} />
+    <div className={`h-[20px] w-[20px] border-[3px] border-background ${color}`} />
   );
 }
 export default Block;

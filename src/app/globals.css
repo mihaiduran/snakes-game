@@ -1,9 +1,15 @@
 @import "tailwindcss";
 
-/* @theme {
+@theme {
   --color-snake: #91ce77;
   --color-apple: #ff7777;
 
   --color-background: white;
   --color-foreground: black;
-} */
+}
+
+html[data-theme="inverted"] {
+  --color-background: black;
+  --color-foreground: white;
+  color-scheme: dark;
+}

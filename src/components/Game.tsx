@@ -116,7 +116,7 @@ export default function Game() {
       <main className="flex min-h-[calc(100vh-48px)] items-start justify-center gap-6 px-6 pt-30">
         <aside className="w-40 shrink-0 space-y-6 text-right">
           <section>
-            <h2 className="mb-3 text-[20px] text-black">SCORE</h2>
+            <h2 className="mb-3 text-[20px] text-foreground">SCORE</h2>
             <p className="text-5xl tabular-nums">
               {String(score).padStart(3, "0")}
             </p>
@@ -125,7 +125,7 @@ export default function Game() {
           {/* < div className="h-px w-full bg-black" /> */}
 
           <section>
-            <h2 className="mb-3 text-[10px] text-black">PERSONAL BEST</h2>
+            <h2 className="mb-3 text-[10px] text-foreground">PERSONAL BEST</h2>
             <p className="text-3xl tabular-nums">
               {String(highscore).padStart(3, "0")}
             </p>
@@ -139,7 +139,7 @@ export default function Game() {
         <aside className="w-90 shrink-0">
           <h2 className="mb-6 text-[25px]">TOP 5 PLAYERS</h2>
 
-          <div className="space-y-4 border-2 border-black p-4">
+          <div className="space-y-4 border-2 border-foreground p-4">
             {leaderboard.map((player, index) => {
               const isYou = player.username === getUsername();
 
@@ -147,7 +147,7 @@ export default function Game() {
                 <div
                   key={player.username}
                   className={`relative justify-between flex items-center gap-3 p-2 text-[15px] ${
-                    isYou ? "border-2 border-black" : ""
+                    isYou ? "border-2 border-foreground" : ""
                   }`}
                 >
                   <span className="flex items-center gap-2">
