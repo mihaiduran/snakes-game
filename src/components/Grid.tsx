@@ -15,7 +15,7 @@ export function getGridSize() {
 export default function Grid({ snake }: GridProps) {
   return (
     <div
-      className="grid border-2 border-foreground"
+      className="grid border-[4px] border-foreground"
       style={{
         gridTemplateColumns: "repeat(30, max-content)",
       }}
