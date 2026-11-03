@@ -13,6 +13,7 @@ import {
 import { updateGameData } from "@/services/gameDataService";
 import { getUsername } from "@/services/authService";
 import { getLeaderboard } from "@/services/gameDataService";
+import { GameData } from "@/types/GameData";
 
 export default function Game() {
   const apple = apples[0];
@@ -40,11 +41,7 @@ export default function Game() {
       const data = await getLeaderboard();
 
       setLeaderboard(
-        data
-          .sort(
-            (a: { score: number }, b: { score: number }) => b.score - a.score,
-          )
-          .slice(0, 5),
+        data.sort((a: GameData, b: GameData) => b.score - a.score),
       );
     }
 
@@ -111,6 +108,16 @@ export default function Game() {
     };
   }, []);
 
+  const username = getUsername();
+
+  const liveLeaderboard = [
+    ...leaderboard,
+    { username: "__CURRENT__", score },
+  ].sort((a, b) => b.score - a.score);
+
+  const currentRank =
+    liveLeaderboard.findIndex((player) => player.username === "__CURRENT__") +
+    1;
   return (
     <>
       <main className="flex min-h-[calc(100vh-48px)] items-start justify-center gap-6 px-6 pt-30">
@@ -138,15 +145,15 @@ export default function Game() {
 
         <aside className="w-90 shrink-0">
           <h2 className="mb-6 text-[25px]">TOP 5 PLAYERS</h2>
-
-          <div className="space-y-4 border-2 border-foreground p-4">
-            {leaderboard.map((player, index) => {
-              const isYou = player.username === getUsername();
+          <div className="space-y-4 border-2 border-foreground p-4 mb-6">
+            {liveLeaderboard.slice(0, 5).map((player, index) => {
+              const isYou = player.username === "CURRENT";
+              const isPersonalBest = player.username === getUsername();
 
               return (
                 <div
                   key={player.username}
-                  className={`relative justify-between flex items-center gap-3 p-2 text-[15px] ${
+                  className={`relative flex items-center justify-between gap-3 p-2 text-[15px] ${
                     isYou ? "border-2 border-foreground" : ""
                   }`}
                 >
@@ -165,12 +172,19 @@ export default function Game() {
                   </span>
                   <p>{player.score}</p>
 
-                  {isYou && (
+                  {isPersonalBest && (
                     <span className="absolute -right-20 top-1/2]">YOU</span>
                   )}
                 </div>
               );
             })}
+          </div>
+
+          <div className="border-2 border-foreground p-4 mb-10">
+            <div className="relative flex items-center justify-between gap-3 p-2 text-[15px]">
+              <span>#{currentRank} CURRENT</span>
+              <p>{score}</p>
+            </div>
           </div>
         </aside>
       </main>

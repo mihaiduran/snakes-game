@@ -41,6 +41,7 @@ export async function register(username: string, password: string) {
 }
 
 export function getUsername(): string | null {
+  if (typeof window === "undefined") return null;
   const token = localStorage.getItem("token");
   if (!token) return null;
 
