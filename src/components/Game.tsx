@@ -278,7 +278,7 @@ export default function Game() {
                           ? isNewPB
                             ? "bg-gold"
                             : "bg-foreground"
-                          : "bg-gray-400"
+                          : "bg-gray-500"
                       }`}
                     />
                   ))}
