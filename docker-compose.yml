@@ -22,20 +22,19 @@ services:
     depends_on:
       - mariadb
 
-  minio:
-    image: minio/minio:latest
-    container_name: snakes-minio
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    container_name: snakes-seaweedfs
     restart: unless-stopped
+    command: server -dir=/data -s3 -s3.port=8333
     ports:
-      - '9000:9000'
-      - '9001:9001'
-    environment:
-      MINIO_ROOT_USER: snakes
-      MINIO_ROOT_PASSWORD: snakes_password
-    command: server /data --console-address ":9001"
+      - '8333:8333'
+      - '9333:9333'
+      - '8888:8888'
     volumes:
-      - minio_data:/data
+      - seaweedfs_data:/data
 
 volumes:
   mariadb_data:
   minio_data:
+  seaweedfs_data:
