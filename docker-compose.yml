@@ -9,17 +9,33 @@ services:
       MARIADB_PASSWORD: snakes_password
       MARIADB_ROOT_PASSWORD: root_password
     ports:
-      - "3306:3306"
+      - '3306:3306'
     volumes:
       - mariadb_data:/var/lib/mysql
 
   phpmyadmin:
     image: phpmyadmin
     ports:
-      - "8080:80"
+      - '8080:80'
     environment:
       PMA_HOST: mariadb
     depends_on:
       - mariadb
+
+  minio:
+    image: minio/minio:latest
+    container_name: snakes-minio
+    restart: unless-stopped
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    environment:
+      MINIO_ROOT_USER: snakes
+      MINIO_ROOT_PASSWORD: snakes_password
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
 volumes:
   mariadb_data:
+  minio_data:
