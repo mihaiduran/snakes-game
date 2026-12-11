@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-snake: #91ce77;
+  --color-apple: #ff7777;
+  --color-gold: #ffd84d;
+
+  --color-background: white;
+  --color-foreground: black;
+}
+
+@keyframes score-punch {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+.animate-score-punch {
+  display: inline-block;
+  transform-origin: center;
+  animation: score-punch 150ms ease-out;
+}
+
+@keyframes pb-burst {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.5);
+  }
+}
+
+.animate-pb-burst {
+  display: inline-block;
+  transform-origin: center;
+  animation: pb-burst 200ms ease-out;
+}
+
+@keyframes pb-label {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateY(-3px);
+  }
+}
+
+.animate-pb-label {
+  display: inline-block;
+  animation: pb-label 0.8s ease-in-out infinite;
+}
+
+html[data-theme="inverted"] {
+  --color-background: black;
+  --color-foreground: white;
+  color-scheme: dark;
+}
